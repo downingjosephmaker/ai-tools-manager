@@ -16,6 +16,11 @@
       "description": "Google Gemini AI command line interface"
     },
     {
+      "name": "DeepSeek Harness",
+      "package": "@deepseek-ai/dsh",
+      "description": "DeepSeek's official AI agent harness (dsh), everything is a plugin"
+    },
+    {
       "name": "Antigravity ACP",
       "package": "antigravity-acp",
       "description": "ACP server for Google Antigravity's agy CLI (requires bun: npm install -g bun)"
