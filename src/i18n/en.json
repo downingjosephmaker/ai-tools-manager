@@ -21,7 +21,9 @@
     "noneSelected": "No tools selected for installation.",
     "installing": "Installing %s...",
     "success": "%s installed successfully!",
-    "failed": "Failed to install %s: %s"
+    "failed": "Failed to install %s: %s",
+    "verifying": "Verifying...",
+    "verifyFailed": "%s failed post-install verification and may be broken (try reinstalling): %s"
   },
   "query": {
     "checking": "Checking installed packages...",
@@ -41,6 +43,7 @@
     "updating": "Updating %s...",
     "success": "%s updated successfully!",
     "failed": "Failed to update %s: %s",
+    "verifyFailed": "%s failed post-update verification and may be broken (try reinstalling): %s",
     "checkAndUpdate": "check & update"
   },
   "uninstall": {

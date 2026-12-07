@@ -87,6 +87,10 @@ Tools are npm packages by default. For tools that are **not distributed via npm*
 - `updateCommand`: (optional) updates the tool; shown in the Update menu as "check & update" when the latest version is unknown, or as a normal version-to-version upgrade when `latestVersionCommand` resolved it
 - `uninstallCommand`: (optional) uninstalls the tool; without it the tool is not offered for uninstallation
 
+npm tools have one more optional field:
+
+- `verifyCommand`: (optional) post-install/post-update smoke test (e.g. `claude --version`). npm silently swallows optional-dependency download failures and postinstall errors (typically leaving claude-code with a placeholder exe that cannot run); when set, ATM actually runs the command after a successful install/update and clearly warns "the tool may be broken, reinstall it" instead of silently keeping the broken install
+
 ## Localization
 
 ATM supports multiple languages and automatically detects your system language:

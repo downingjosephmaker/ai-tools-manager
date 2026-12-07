@@ -87,6 +87,10 @@ atm
 - `updateCommand`：（可选）更新命令；最新版未知时更新菜单显示"检查并更新"，`latestVersionCommand` 查到最新版后则按版本号正常比对展示
 - `uninstallCommand`：（可选）卸载命令；未配置则不支持通过 ATM 卸载
 
+npm 工具还有一个可选字段：
+
+- `verifyCommand`：（可选）安装/更新后的自检命令（如 `claude --version`）。npm 会静默放过可选依赖下载失败与 postinstall 异常（典型如 claude-code 只留下占位 exe，命令实际不可用）；配置后 ATM 会在安装/更新成功后实际运行一次，失败则给出"工具可能已损坏，建议重装"的明确提示，而不是静默留下坏掉的安装
+
 ## 本地化
 
 ATM支持多种语言并自动检测您的系统语言：

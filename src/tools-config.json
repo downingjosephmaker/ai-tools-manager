@@ -3,21 +3,25 @@
     {
       "name": "Claude Code",
       "package": "@anthropic-ai/claude-code",
+      "verifyCommand": "claude --version",
       "description": "Anthropic's official CLI for Claude AI"
     },
     {
       "name": "Codex",
       "package": "@openai/codex",
+      "verifyCommand": "codex --version",
       "description": "OpenAI Codex CLI tool"
     },
     {
       "name": "Gemini CLI",
       "package": "@google/gemini-cli",
+      "verifyCommand": "gemini --version",
       "description": "Google Gemini AI command line interface"
     },
     {
       "name": "DeepSeek Harness",
       "package": "@deepseek-ai/dsh",
+      "verifyCommand": "dsh --version",
       "description": "DeepSeek's official AI agent harness (dsh), everything is a plugin"
     },
     {
@@ -38,26 +42,31 @@
     {
       "name": "GLM Coding Agent",
       "package": "glm-acp-agent",
+      "verifyCommand": "glm-acp-agent --version",
       "description": "Z.ai (Zhipu) GLM Coding Plan ACP coding agent"
     },
     {
       "name": "Grok Build",
       "package": "@xai-official/grok",
+      "verifyCommand": "grok --version",
       "description": "xAI's official Grok coding agent CLI"
     },
     {
       "name": "Copilot CLI",
       "package": "@github/copilot",
+      "verifyCommand": "copilot --version",
       "description": "GitHub Copilot CLI brings the power of Copilot coding agent directly to your terminal."
     },
     {
       "name": "OpenCode",
       "package": "opencode-ai",
+      "verifyCommand": "opencode --version",
       "description": "AI coding agent, built for the terminal."
     },
     {
       "name": "Qwen Code",
       "package": "@qwen-code/qwen-code",
+      "verifyCommand": "qwen --version",
       "description": "Qwen AI development tools"
     }
   ]

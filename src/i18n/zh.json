@@ -21,7 +21,9 @@
     "noneSelected": "未选择要安装的工具。",
     "installing": "正在安装 %s...",
     "success": "%s 安装成功！",
-    "failed": "安装 %s 失败：%s"
+    "failed": "安装 %s 失败：%s",
+    "verifying": "正在验证可用性...",
+    "verifyFailed": "%s 安装后验证失败，工具可能已损坏（建议重装）：%s"
   },
   "query": {
     "checking": "正在检查已安装的包...",
@@ -41,6 +43,7 @@
     "updating": "正在更新 %s...",
     "success": "%s 更新成功！",
     "failed": "更新 %s 失败：%s",
+    "verifyFailed": "%s 更新后验证失败，工具可能已损坏（建议重装）：%s",
     "checkAndUpdate": "检查并更新"
   },
   "uninstall": {

@@ -335,6 +335,20 @@ class ATM {
     }
   }
 
+  // npm 工具安装/更新后自检：npm 会静默放过可选依赖下载失败与 postinstall 异常
+  // （如 claude-code 升级后留下占位 exe，命令实际不可用），verifyCommand 能跑通才算成功
+  async verifyTool(tool) {
+    if (!tool.verifyCommand) {
+      return null;
+    }
+    const result = await this.packageManager.runShellCommand(tool.verifyCommand, 30000);
+    if (result.success) {
+      return null;
+    }
+    const detail = (result.output || result.error || '').replace(/\s+/g, ' ').trim().slice(0, 160);
+    return detail || tool.verifyCommand;
+  }
+
   async handleInstall() {
     // command 类型工具没有配置 installCommand 时无法通过 atm 安装
     const installableTools = this.uninstalledTools.filter(
@@ -381,7 +395,15 @@ class ATM {
           : await this.packageManager.getLatestVersion(tool.package);
         this.versionCache.set(tool.package, { currentVersion, latestVersion });
 
+        if (tool.verifyCommand) {
+          installSpinner.text = i18n.t('install.installing', tool.name) + ' - ' + i18n.t('install.verifying');
+        }
+        const verifyError = await this.verifyTool(tool);
+
         installSpinner.succeed(chalk.green(i18n.t('install.success', tool.name)));
+        if (verifyError) {
+          console.log(chalk.yellow(i18n.t('install.verifyFailed', tool.name, verifyError)));
+        }
         // Move tool from uninstalled to installed list
         this.uninstalledTools = this.uninstalledTools.filter(t => t.package !== tool.package);
         this.installedTools.push(tool);
@@ -529,7 +551,15 @@ class ATM {
         : await this.packageManager.updatePackage(tool.package);
 
       if (result.success) {
+        if (tool.verifyCommand) {
+          updateSpinner.text = i18n.t('update.updating', tool.name) + ' - ' + i18n.t('install.verifying');
+        }
+        const verifyError = await this.verifyTool(tool);
+
         updateSpinner.succeed(chalk.green(i18n.t('update.success', tool.name)));
+        if (verifyError) {
+          console.log(chalk.yellow(i18n.t('update.verifyFailed', tool.name, verifyError)));
+        }
         // command 型工具更新后重新读取实际版本；npm 工具直接标记为最新
         if (this.isCommandTool(tool)) {
           const newVersion = await this.packageManager.getCommandVersion(tool.versionCommand);
