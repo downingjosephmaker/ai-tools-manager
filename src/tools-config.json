@@ -42,7 +42,7 @@
     {
       "name": "GLM Coding Agent",
       "package": "glm-acp-agent",
-      "verifyCommand": "glm-acp-agent --version",
+      "verifyCommand": "glm-acp-agent --help",
       "description": "Z.ai (Zhipu) GLM Coding Plan ACP coding agent"
     },
     {
